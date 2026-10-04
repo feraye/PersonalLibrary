@@ -26,7 +26,7 @@ static Book CreateBookFromInput()
             book.ChangePageCount(result);
             break;
         }
-        catch(ArgumentOutOfRangeException ex)
+        catch(BookValidationException ex)
         {
             Console.WriteLine(ex.Message);
         }

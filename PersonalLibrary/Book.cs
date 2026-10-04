@@ -31,12 +31,12 @@ namespace PersonalLibrary
         }
         public void ChangePageCount(int? newPageCount)
         {
-            if (newPageCount.HasValue && newPageCount <= 0) throw new ArgumentOutOfRangeException(nameof(newPageCount), "Page Count must be greater than zero. ");
+            if (newPageCount.HasValue && newPageCount <= 0) throw new BookValidationException("Page count must be greater than zero.");
             PageCount = newPageCount;
         }
         public void Rate(int? newRating)
         {
-            if(newRating.HasValue && (newRating < 1 || newRating>5)) throw new ArgumentOutOfRangeException(nameof(newRating), "Rating must be between 1-5. ");
+            if(newRating.HasValue && (newRating < 1 || newRating>5)) throw new BookValidationException("Rating must be between 1-5.");
             Rating = newRating;
         }
         public void ChangeReview(string? newReview)
@@ -49,12 +49,12 @@ namespace PersonalLibrary
         }
         private static string ValidateTitle(string? title)
         {
-            if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Title cannot be empty or whitespace.", nameof(title));
+            if (string.IsNullOrWhiteSpace(title)) throw new BookValidationException("Title cannot be empty or whitespace.");
             return title;
         }
         private static string ValidateAuthor(string? author)
         {
-            if (string.IsNullOrWhiteSpace(author)) throw new ArgumentException("Author cannot be empty or whitespace.", nameof(author));
+            if (string.IsNullOrWhiteSpace(author)) throw new BookValidationException("Author cannot be empty or whitespace.");
             return author;
         }
     }
