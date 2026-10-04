@@ -1,10 +1,19 @@
 ﻿using PersonalLibrary;
 
-Book book=new Book("   ","  ");
-//book.Title="The Great Gatsby";
-//book.Author="F. Scott Fitzgerald";
-//book.Genre="Fiction";
-//book.PageCount=180;
-//book.Status=BookStatus.Finished;
-//book.Rating=5;
-//book.Review="A classic novel that explores themes of wealth, love, and the American Dream.";
+
+
+List<Book> books = new List<Book>();
+string title = ReadRequiredInput("title");
+string author = ReadRequiredInput("author");
+Book newBook = new(title, author);
+static string ReadRequiredInput(string fieldName)
+{
+    Console.WriteLine("Please enter " + fieldName);
+    string? input = Console.ReadLine();
+    while (string.IsNullOrWhiteSpace(input))
+    {
+        Console.WriteLine("Please enter " + fieldName);
+        input = Console.ReadLine();
+    }
+    return input;
+}//string
