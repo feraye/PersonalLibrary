@@ -50,3 +50,7 @@ The app is moving to an ASP.NET Core Web API with a real database:
 
 C# · .NET 8
 
+## How I work
+
+The work is planned in two-week sprints, with epics and user stories in a backlog.
+Every change is made on its own branch and merged through a pull request.
