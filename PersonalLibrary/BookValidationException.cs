@@ -1,11 +1,9 @@
-﻿
-namespace PersonalLibrary
+﻿namespace PersonalLibrary
 {
-    public class BookValidationException: Exception
+    public class BookValidationException : Exception
     {
-        public BookValidationException(string message):base(message)
+        public BookValidationException(string message) : base(message)
         {
-
         }
     }
 }

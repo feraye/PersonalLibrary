@@ -1,5 +1,4 @@
-﻿
-namespace PersonalLibrary
+﻿namespace PersonalLibrary
 {
     public class Book
     {
@@ -7,7 +6,7 @@ namespace PersonalLibrary
         public string Author { get; private set; }
         public string? Genre { get; private set; }
         public int? PageCount { get; private set; }
-        public BookStatus Status { get; private set; } =BookStatus.WantToRead; // Default status is WantToRead
+        public BookStatus Status { get; private set; } = BookStatus.WantToRead; // Default status is WantToRead
         public int? Rating { get; private set; } // Rating from 1 to 5
         public string? Review { get; private set; }
 
@@ -36,7 +35,7 @@ namespace PersonalLibrary
         }
         public void Rate(int? newRating)
         {
-            if(newRating.HasValue && (newRating < 1 || newRating>5)) throw new BookValidationException("Rating must be between 1-5.");
+            if (newRating.HasValue && (newRating < 1 || newRating > 5)) throw new BookValidationException("Rating must be between 1-5.");
             Rating = newRating;
         }
         public void ChangeReview(string? newReview)
